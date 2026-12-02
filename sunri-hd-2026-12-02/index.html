@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンリーHD 打ち合わせ課題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 打ち合わせ議事の課題整理。結論→全体図→詳細→次アクション
+   IDEA 路線図。4つのテーマを路線、個々の課題を駅として並べる
+   PICTURE 4路線の路線図（太い色線＋駅）。各駅に優先度の印
+   COLOUR 白地・黒文字、路線色 赤/青/黄/緑。夜は #0e1116
+   TYPE Figtree 800 + Noto Sans JP
+   LAYOUT 上部に結論とKPI行、全幅の路線図、下に路線ごとの詳細カード、最後に次アクション表。600px未満は1列 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101114,#eef0f3);--sub:light-dark(#555b66,#a5acb8);--rule:light-dark(#e3e5e9,#262b33);--soft:light-dark(#f5f6f8,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(30px,4.4vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,2.6vw,28px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{font-size:17px;max-width:62em}
+.meta{color:var(--sub);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 4px 0}
+.kpi b{display:block;font:800 clamp(30px,4vw,40px)/1 Figtree,sans-serif}
+.kpi span{font-size:14px;color:var(--sub)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{display:grid;gap:26px;margin-top:8px}
+.line{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:start}
+.lname{font-weight:700;display:flex;gap:10px;align-items:center;padding-top:2px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.track{position:relative;display:flex;gap:0;padding-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;flex:1 1 0;padding-right:12px;text-decoration:none;color:var(--ink)}
+.dot{position:relative;display:block;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-bottom:8px}
+.st.hi .dot{background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--c)}
+.st b{display:block;font-size:15px;line-height:1.4}
+.st small{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+.st:hover b,.st:focus-visible b{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--sub);margin-top:22px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--sub);vertical-align:-2px;margin-right:6px}
+.legend i.f{background:var(--sub)}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:8px}.track{flex-direction:column;padding-left:6px}.track::before{left:16px;right:auto;top:0;bottom:0;width:10px;height:auto}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;padding:0 0 14px}.st .dot{grid-row:span 2;margin:0}}
+.sec{border-top:1px solid var(--rule)}
+.sechead{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;scroll-margin-top:72px}
+.card h3{display:flex;gap:8px;align-items:baseline}
+.tag{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.hi{color:var(--r)}
+.tag.mid{color:var(--sub)}
+.card dl{margin:10px 0 0}
+.card dt{font-size:13px;font-weight:700;color:var(--sub);margin-top:10px}
+.card dd{margin:2px 0 0}
+.card ul{margin:2px 0 0;padding-left:1.2em}
+.card li{margin:2px 0}
+.next{border-left:4px solid var(--c);padding-left:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.pill{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--sub);background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:22px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>サンリー・ホールディングス 打ち合わせ課題マップ</h1>
+  <p class="lead">最優先は<b>採用サイトの動線整理</b>。AI検索で「採用サイトがない会社」と認識され、Indeed等へ流れている。並行して<b>社内ポータル</b>を社長に提案し、総務の<b>社用車・事故報告</b>の手作業をデジタル化していく。</p>
+  <p class="meta">2026年12月2日 打ち合わせ（録音 約71分）より抽出／ホールディングス総務・採用担当ヒアリング</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="セクション">
+ <a href="#map">課題マップ</a><a href="#L1">採用・Web</a><a href="#L2">社内ポータル・情報共有</a><a href="#L3">総務業務のデジタル化</a><a href="#L4">依頼・窓口体制</a><a href="#actions">次アクション</a>
+</nav>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>4つのテーマ、12の課題</h2>
+  <p class="meta" style="margin-bottom:22px">路線＝テーマ、駅＝課題。塗りつぶしの駅は優先度高。駅を押すと詳細へ移動します。</p>
+  <div class="map" id="mapEl"></div>
+  <div class="legend"><span><i class="f"></i>優先度高（今期の目標・損失に直結）</span><span><i></i>改善・要検討</span></div>
+ </div>
+</section>
+<main id="detail"></main>
+<section class="band sec" id="actions">
+ <div class="wrap">
+  <h2>次アクション</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせ内で出た「誰が・何を」。期日の発言がないものは空欄。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>テーマ</th><th>やること</th><th>担当</th><th>時期</th></tr></thead><tbody id="act"></tbody></table></div>
+  <div class="note">音声の自動文字起こしから抽出しています。人名（桶田・田辺・二川）は認識結果のため表記の確認が必要です。</div>
+ </div>
+</section>
+<script>
+{
+const L=[
+ {id:"L1",n:"採用・Web",c:"var(--r)",items:[
+  {t:"AI検索で採用情報が自社に繋がらない",s:"Indeed等に飛ぶ",hi:1,
+   now:["「石川県 不動産 営業 新卒」でAI検索の上位にサンリーは出るが、リンク先がIndeedや別の求人サイト。他社は自社採用ページに繋がっている","「石川県 不動産営業」ではサンリーホームにリンクは付くが、誤った情報（ハルシネーション）になっている","見た人は「サンリーには採用サイトがない」という印象を持つ"],
+   cause:["募集要項が外部（Harmos／ハーモス）にしかなく、自社ドメインに採用情報がまとまっていない","同じ情報が複数サイトに載っていて、AIが情報を正しく判断できない"],
+   plan:["ホールディングスサイト内に「サンリーグループ採用サイト」を設け、各社からリンクで集約","AI向けの構造化データ（情報を伝えやすくするマークアップ）を入れる"]},
+  {t:"採用ページが各社に分散・重複",s:"整合性とメンテ負荷",hi:1,
+   now:["グループ一括採用ページと各社の採用ページに同じ情報が載っている","1社だけ直って他社は古いまま、という不整合が起きやすい"],
+   plan:["各社にページを持たせる必要性を見直し、ホールディングスに一本化"]},
+  {t:"採用サイトの動線が長く見にくい",s:"候補者が全部見きれない",hi:0,
+   now:["クリック数が増えるほど離脱が増える（1段ごとに約2割）","候補者に「ホームページを全部見てきて」と伝えているが、どこまでが全部か分かりにくい"],
+   plan:["一覧でぱっと見られる構成に整理し、ページ数を絞る"]},
+  {t:"中途採用をエージェント依存から転換",s:"HP直接・リファラルを増やす",hi:1,
+   now:["中途はエージェント経由が最多。これを減らし、HPからの直接応募や紹介（リファラル）を増やすのが大方針","新卒はほぼマイナビ経由。イベントはコスパの面で廃止、サイト掲載は継続","28卒は8人程度が目安だが、中途の状況や予算で変動し、都度社長に確認"],
+   plan:["上記の採用サイト整備が、中途の直接応募の受け皿になる"]}
+ ]},
+ {id:"L2",n:"社内ポータル・情報共有",c:"var(--b)",items:[
+  {t:"定着率の向上・早期離職の防止",s:"今期の重点目標",hi:1,
+   now:["今期目標は定着率と残業削減。昨年は入社が多く、1〜2年での離職が一番避けたいこと","採用のミスマッチによる早期退職が昨年多かった","退職理由の分析のため、昨年から面談を必須化"],
+   plan:["社内ポータルで情報への迷いを減らし、全員が同じものを見られる状態に（間接的に定着率に効く）"]},
+  {t:"ツール・情報の入口がバラバラ",s:"社内ポータルの提案",hi:1,
+   now:["Google系だけでもツールが多く、どれを最初に見ればいいか分からない","組織図・電話番号表はPDFを都度アップしている","転職してきた人が不便だと感じていた"],
+   plan:["社員だけが見られるポータルに、各社・SNSリンク、ジンジャー等のツール、カレンダーを集約","組織図・電話番号表をスプレッドシート／ドキュメント化してリンクで常に最新に","イベント写真（ドライブ）、就業規則・マニュアルも掲載","表示内容は権限で出し分け。ツールのパスワードも安全に管理（表示は約30秒だけ取得、二重認証のサーバー）","将来はチャットボットで就業規則やツールの使い方に答える"]},
+  {t:"掲示板機能がない",s:"ストック／フローを分けたい",hi:0,
+   now:["Google Workspaceに掲示板機能がなく、似たものをCOPROS側で検討中","今は回覧掲示板の中でストック情報・フロー情報をなんとなくカテゴリ分け","ドキュメントやPDFの貼り付けがしにくい"],
+   plan:["ストック（残す情報）とフロー（流れてよい情報）を分けて扱える仕組みにする"]}
+ ]},
+ {id:"L3",n:"総務業務のデジタル化",c:"var(--a)",items:[
+  {t:"社用車の管理が手作業",s:"20台以上・車検とオイル交換",hi:1,
+   now:["車検はハガキが来て初めて気づく","オイル交換は以前は走行距離を見て個別に、今は時期を決めて一斉にアナウンス。あまり使わない車は行かなくてよかった","AT/MT、共用車・専用車で運転できる人や持って行く人が変わる","予約を自分でできる人か代わりに取るか、見積もりの確認・承認まで総務が対応","「行きなさい」「行ってきました」をグループチャットで手動でやり取り"],
+   plan:["スプレッドシートで管理表を作り、チェックを付けるとチャットのスペースへ自動で通知","オイル交換は走行距離ベースの仕掛けを検討","管理表の置き場所はポータルに置けば解決"]},
+  {t:"事故報告に時間がかかる",s:"第一報で完結させたい",hi:1,
+   now:["事故後、本人が帰社してから自分のPCで報告書を作成し、地図・免許を貼り付け","同じ内容を役員、保険会社など複数先へ別々に報告","保険会社には17時までに状況を伝えたいが、輪島など遠方だと帰社を待つと間に合わない"],
+   plan:["現場からスマホで写真を撮れば送られる、決まったフォーマットのページを用意","Google Meetで通話→自動録音→要約で第一報を作る案","担当者が不在でも流せる仕組みに（スマホ購入でできることが増える）"]},
+  {t:"アルコールチェックシートの作成・配布・回収",s:"対象範囲のルールが曖昧",hi:0,
+   now:["入社連絡を見て1人ずつ表を作り、休日をグレーにするなどして月末に紙で配布・回収","全員対象なのか、仕事で車に乗る人だけなのかが曖昧"],
+   plan:["本来何が必要かルールを洗い出した上で、車のデータと紐づけてデジタル化"]}
+ ]},
+ {id:"L4",n:"依頼・窓口体制",c:"var(--g)",items:[
+  {t:"COPROSへの依頼動線が未周知",s:"暫定ルールの共有",hi:1,
+   now:["各社担当1名（営業でなく事務職）がマネージャー承認後に依頼する流れ","インフラ→コーポレート本部総務→COPROS桶田／HP・Web→田辺へ直接／AIの業務改善→二川","スプレッドシートの連絡網はワークスペース運用が決まり次第廃止予定（あくまで一時的）","全社共有はまだ。誰が周知するか（門野さんかCOPROSか）も未定"],
+   plan:["運用体制が決まったら、廃止スケジュールと合わせて周知"]},
+  {t:"HP更新の窓口担当が未決",s:"依頼の受け皿づくり",hi:0,
+   now:["依頼の大半が担当者自身の案件で、体制がまだない","見積もりなど金額が絡むため、依頼できる人を絞りたい"],
+   plan:["社内に常駐する営業以外の方を窓口に1名（複数可）選任","依頼はスプレッドシートに入力し、チェックで通知。入力権限は窓口のみ、慣れたら拡大"]}
+ ]}
+];
+const A=[
+ [0,"採用サイト改善の具体案（構成・構造化データ）を整理して提示","COPROS","—"],
+ [1,"社内ポータルの内容を社長に改めて説明し、やる／やらないを判断","COPROS","—"],
+ [1,"ポータル実施が決まれば方針を固めて構築","COPROS","早ければ1月中"],
+ [2,"社用車管理の情報（台数・車種・運用）を共有してもらい、管理表のたたき台を作成","HD総務 → COPROS","—"],
+ [2,"アルコールチェックシートの本来の要件（対象者・項目）を調べて洗い出す","HD総務","—"],
+ [2,"事故報告の第一報フォーマット・スマホ活用案を検討","COPROS","—"],
+ [3,"依頼用スプレッドシートを用意して渡す","COPROS","—"],
+ [3,"COPROS依頼の暫定動線を誰が全社周知するか決める","門野さん／COPROS","—"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=L.flatMap(l=>l.items);
+document.getElementById("kpis").innerHTML=[[L.length,"テーマ"],[all.length,"課題"],[all.filter(i=>i.hi).length,"優先度高"],[A.length,"次アクション"]].map(([v,k])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+document.getElementById("mapEl").innerHTML=L.map((l,li)=>`<div class="line" style="--c:${l.c}"><div class="lname"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span>${esc(l.n)}</div><div class="track">${l.items.map((it,ii)=>`<a class="st${it.hi?" hi":""}" href="#${l.id}-${ii}"><span class="dot"></span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></a>`).join("")}</div></div>`).join("");
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("detail").innerHTML=L.map((l,li)=>`<section class="band sec" id="${l.id}" style="--c:${l.c}"><div class="wrap"><div class="sechead"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span><h2>${esc(l.n)}</h2></div><div class="cards">${l.items.map((it,ii)=>`<article class="card" id="${l.id}-${ii}"><h3>${esc(it.t)} <span class="tag ${it.hi?"hi":"mid"}">${it.hi?"優先度高":"要検討"}</span></h3><dl><dt>現状・困りごと</dt><dd>${ul(it.now)}</dd>${it.cause?`<dt>原因</dt><dd>${ul(it.cause)}</dd>`:""}<dt>対応案</dt><dd class="next">${ul(it.plan)}</dd></dl></article>`).join("")}</div></div></section>`).join("");
+document.getElementById("act").innerHTML=A.map(([t,w,o,d])=>`<tr><td class="n"><span class="pill" style="--c:${L[t].c}"></span>${esc(L[t].n)}</td><td>${esc(w)}</td><td>${esc(o)}</td><td class="n">${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
