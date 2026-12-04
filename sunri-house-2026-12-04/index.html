@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンリーハウス 打ち合わせ議事録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 打ち合わせ議事録。結論→全体図→詳細→決定事項→次アクション
+   IDEA 路線図。4つのテーマを路線、個々の論点を駅として並べる（サンリーHD版と同じ型）
+   PICTURE 4路線の路線図（太い色線＋駅）。決定済みの駅は塗りつぶし
+   COLOUR 白地・黒文字、路線色 赤/青/黄/緑。夜は #0e1116
+   TYPE Figtree 800 + Noto Sans JP
+   LAYOUT 上部に結論とKPI行、全幅の路線図、路線ごとの詳細カード、決定事項、次アクション表。600px未満は1列 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101114,#eef0f3);--sub:light-dark(#555b66,#a5acb8);--rule:light-dark(#e3e5e9,#262b33);--soft:light-dark(#f5f6f8,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(30px,4.4vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,2.6vw,28px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{font-size:17px;max-width:62em}
+.meta{color:var(--sub);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 4px 0}
+.kpi b{display:block;font:800 clamp(30px,4vw,40px)/1 Figtree,sans-serif}
+.kpi span{font-size:14px;color:var(--sub)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{display:grid;gap:26px;margin-top:8px}
+.line{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:start}
+.lname{font-weight:700;display:flex;gap:10px;align-items:center;padding-top:2px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.track{position:relative;display:flex;gap:0;padding-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;flex:1 1 0;padding-right:12px;text-decoration:none;color:var(--ink)}
+.dot{position:relative;display:block;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-bottom:8px}
+.st.hi .dot{background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--c)}
+.st b{display:block;font-size:15px;line-height:1.4}
+.st small{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+.st:hover b,.st:focus-visible b{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--sub);margin-top:22px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--sub);vertical-align:-2px;margin-right:6px}
+.legend i.f{background:var(--sub)}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:8px}.track{flex-direction:column;padding-left:6px}.track::before{left:16px;right:auto;top:0;bottom:0;width:10px;height:auto}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;padding:0 0 14px}.st .dot{grid-row:span 2;margin:0}}
+.sec{border-top:1px solid var(--rule)}
+.sechead{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;scroll-margin-top:72px}
+.card h3{display:flex;gap:8px;align-items:baseline}
+.tag{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.hi{color:var(--r)}
+.tag.mid{color:var(--sub)}
+.card dl{margin:10px 0 0}
+.card dt{font-size:13px;font-weight:700;color:var(--sub);margin-top:10px}
+.card dd{margin:2px 0 0}
+.card ul{margin:2px 0 0;padding-left:1.2em}
+.card li{margin:2px 0}
+.next{border-left:4px solid var(--c);padding-left:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.pill{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.dec{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:d}
+.dec li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dec li::before{counter-increment:d;content:counter(d);font:800 22px/1.2 Figtree,sans-serif}
+.note{font-size:14px;color:var(--sub);background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:22px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>サンリーハウス サイトリニューアル打ち合わせ 議事録</h1>
+  <p class="lead">リニューアルは<b>ゴールを「モデルハウス見学・来店」に絞った動線</b>で進める。ワイヤーフレームの方向性は社長も了承し、営業側の要望はほぼ反映済み。12月18日までの新しい取り組みの発信は、2月末にサイトが一新されるため<b>既存サイトにお金をかけず</b>、お知らせ・ブログとInstagramで行う。</p>
+  <p class="meta">Sunri House（サンリーハウス）／社長・営業担当・COPROS 出席／打ち合わせ録音（約53分）より抽出／HOUSEリニューアル予算 約300万円</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="セクション">
+ <a href="#map">論点マップ</a><a href="#L1">当面の発信</a><a href="#L2">サイト構成・動線</a><a href="#L3">コンテンツ</a><a href="#L4">リフォーム・分譲</a><a href="#decisions">決定事項</a><a href="#actions">次アクション</a>
+</nav>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>4つのテーマ、14の論点</h2>
+  <p class="meta" style="margin-bottom:22px">路線＝テーマ、駅＝論点。塗りつぶしの駅は方針が決まった重要論点。駅を押すと詳細へ移動します。</p>
+  <div class="map" id="mapEl"></div>
+  <div class="legend"><span><i class="f"></i>方針決定・重要</span><span><i></i>要検討・継続</span></div>
+ </div>
+</section>
+<main id="detail"></main>
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>決定事項</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせの中で社長の了承が出た、または方向性が合意されたもの。</p>
+  <ol class="dec" id="decEl"></ol>
+ </div>
+</section>
+<section class="band sec" id="actions">
+ <div class="wrap">
+  <h2>次アクション</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせ内で出た「誰が・何を」。期日の発言がないものは「—」。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>テーマ</th><th>やること</th><th>担当</th><th>時期</th></tr></thead><tbody id="act"></tbody></table></div>
+  <div class="note">音声の自動文字起こしから抽出しています。人名（律子さん・坂本さん）、商品名（EARTH・ETUSUS）、予算（HOUSEリニューアル 約300万円）は確認済みです。打ち合わせ日は録音から特定できていません。</div>
+ </div>
+</section>
+<script>
+{
+const L=[
+ {id:"L1",n:"当面の発信（12/18まで）",c:"var(--r)",items:[
+  {t:"新しい取り組みの発信方法",s:"既存サイトにはお金をかけない",hi:1,
+   now:["3階建てのPRなど新しい取り組みを、12月18日までに発信したい","リニューアルは12月18日には間に合わないため、既存サイトにページを追加する案を持ってきた（施工事例・オープンハウス情報・注文住宅などの並びに「新しい取り組み」枠を作る）"],
+   cause:["社長：2月末にサイトが一新されるので、既存サイトへのページ追加に費用をかける必要はない"],
+   plan:["既存サイトのお知らせ・ブログに載せ、Instagramへのリンクで誘導する（費用なし）","方向性さえ決まれば社長は即回答できるので、迷ったらすぐ打ち合わせを入れる"]},
+  {t:"新しい取り組みページの位置づけ",s:"リニューアル後はブログの代わりに",hi:0,
+   now:["今のブログに当たる部分が、リニューアル後は「新しい取り組み」ページになる見込み"],
+   plan:["取り組みを行うたびに更新していくページとして設計する"]}
+ ]},
+ {id:"L2",n:"サイト構成・動線",c:"var(--b)",items:[
+  {t:"メニューを絞り、ゴールを来店に",s:"ワイヤーフレームの基本方針",hi:1,
+   now:["参考サイトに合わせ、階層を潜らずにゴールへ着ける動線でワイヤーフレームを作成","ゴールはオープンハウス（モデルハウス）見学・来店。情報はページ上部に置き、追従表示で常に押せるようにする","ページを1つ移動するごとに離脱が約2割増えるため、移動を減らす","お客さんの多くはスマホで見るので、トップはできるだけシンプルに。打ち合わせもスマホで画面を見ながら設計"],
+   plan:["ヘッダーから外す：分譲（注文住宅と内容が重なり分かりにくい）、採用情報（フッターの会社情報の横へ）、店舗案内（トップ下部と各ページで案内）","必要なら外したメニューは戻せる"]},
+  {t:"「オープンハウス」→「モデルハウス」",s:"お客さんに伝わる言葉に",hi:1,
+   now:["「オープンハウス」は業界の言葉で不動産っぽい","今後は自社でも「モデルハウス」という言葉を使っていく方向"],
+   plan:["メニュー・ボタン表記を「モデルハウス情報」に変更","入口は「展示場を見に行く」「イベントを探す」「カタログをもらう」の3つに"]},
+  {t:"新築とリフォームを同列に",s:"リフォーム検討者が迷わない",hi:1,
+   now:["リフォームを考えている人がリフォーム情報を探しにくい","「新築をやっていてリフォームもやっている」見せ方ではなく、同列に並べたい"],
+   plan:["メインビジュアル直下（ファーストビューの一番下）に「リフォームをお考えの方」のバナーを置く"]},
+  {t:"デザインのメリハリ",s:"文字・写真をはっきり",hi:0,
+   now:["参考サイトは色合いや文字の大きさがはっきりしている"],
+   plan:["文字サイズ・写真を含め、もっとメリハリを付ける"]},
+  {t:"チャットボットは入れない",s:"LINEを強化",hi:0,
+   now:["チャットで答えまで導くと営業の機会がなくなる","注文住宅はまず来店・営業とつながることが大事"],
+   plan:["注文住宅サイトにはチャットボットを入れない","LINEのポップアップを出し、LINE限定の家診断など、LINEをもっと活用する"]}
+ ]},
+ {id:"L3",n:"コンテンツ",c:"var(--a)",items:[
+  {t:"家づくりコンテンツの充実",s:"「理想の暮らしづくり」に集約",hi:1,
+   now:["今のサイトには家づくりの流れ（プロセス）が入っていない","参考サイト（アキュラホーム）の「失敗しない家づくり」「自分たちらしい家づくり」「家づくりのプロセス」のような構成が分かりやすい","平屋・ペット・超断熱・大収納・二世帯・3階建てなど、キーワードで検索される"],
+   plan:["アキュラホームのサイトを参考に構成する","メニューは増やさず（6つ程度に抑えたい）、サンリーの家づくりの中に「理想の暮らしづくり」として入れてページ内容を厚くする","トップページにも入口を作る","各テーマから自社の強み（品質・完全自由設計・テクノロジーなど）につなげる"]},
+  {t:"収納のこだわりページ",s:"自社の強みを打ち出す",hi:0,
+   now:["社長：収納にこだわっているので、収納だけのページがほしい"],
+   plan:["「当社のこだわる収納のポイント」として作成し、理想の暮らしづくりからつなぐ"]},
+  {t:"ETUSUS（エツサス）のページ",s:"自社ブランドの1ページに",hi:1,
+   now:["ETUSUSはそこまで注力する商材ではないとして、ページをなくし本家サイトへ別窓リンクにする案だった","ETUSUSに興味がある人は本家サイトを見るので、サンリーのサイトからは入ってこない。実際は来店後に紹介する流れが多い"],
+   plan:["自社ブランド（ノルディック・ジャパンディ）は残し、企画住宅として紹介するランディングページを1ページ用意","詳細は本家サイトへリンク"]},
+  {t:"IoT体験",s:"検索に引っかかる場所に",hi:0,
+   now:["IoTを事務所でも体験できるようにする予定"],
+   plan:["「IoT体験しませんか」のような形で、検索に引っかかるようサイト内に入れ込む","パンフレットと同じ内容は入口だけ用意し、たくさんは載せない"]}
+ ]},
+ {id:"L4",n:"リフォーム・分譲",c:"var(--g)",items:[
+  {t:"リフォームは入口を分ける",s:"別サイトをきっちり作る",hi:1,
+   now:["新築を建てたい人はリフォームのページを見ないのでは、という意見も出ている","今もリフォームはグループサイトとして別にある"],
+   plan:["新築サイトはシンプルにし、リフォームは入口を完全に分ける","代わりにリフォームサイトを整備し、施工事例・イベント情報（今は1件だけ）を充実させて集客できるようにする","リフォームの打ち合わせは着工後。先に話すなら坂本さんにアポを取る"]},
+  {t:"分譲モデルがバイカイに埋もれる",s:"「販売中」からバイカイへ誘導",hi:1,
+   now:["分譲モデル（EARTH・ETUSUS）は高価格帯・高性能・デザイン重視なのに、バイカイのページで3,000万円台の物件の中に並び、割高に見える","この家を欲しいのは、サンリーの家のファンになった人。他の住宅会社も自社でモデル住宅を売っている"],
+   plan:["施工事例やモデルハウス情報に「販売中」の印を付け、価格は出さずに「お問い合わせはこちら」からバイカイのページへ飛ばす","バイカイ側に「モデルハウス分譲」の特別枠を作る案も出たが、プログラム修正が必要で時間がかかる"]},
+  {t:"住宅と事業用の切り分け",s:"アパート・店舗は別枠",hi:0,
+   now:["住宅事業のページにアパートが入っているのはおかしい"],
+   plan:["住宅は住宅で一本、リフォームはリフォーム、アパートや店舗は事業用として分ける"]}
+ ]}
+];
+const D=[
+ "12月18日までの新しい取り組みは、既存サイトを改修せず、お知らせ・ブログとInstagramで発信する",
+ "ワイヤーフレームの方向性（メニュー削減、ゴールは来店、スマホ前提のシンプルなトップ）で進める",
+ "「オープンハウス」ではなく「モデルハウス」という言葉を使う",
+ "注文住宅サイトにチャットボットは入れず、LINEを強化する",
+ "ETUSUSは自社ブランド（ノルディック・ジャパンディ）の紹介ページを1ページ残し、詳細は本家サイトへ",
+ "家づくりコンテンツはメニューを増やさず「理想の暮らしづくり」に集約する",
+ "リフォームは新築サイトと入口を分け、リフォームサイトを充実させる"
+];
+const A=[
+ [1,"今日の構成変更を反映してサイトマップを引き直し、再提出","COPROS","—"],
+ [1,"組み直したワイヤーフレームで、次長・律子さんにも入ってもらい進める","COPROS／サンリーハウス","—"],
+ [0,"新しい取り組みをお知らせ・ブログとInstagramで発信","サンリーハウス","12月18日まで"],
+ [3,"分譲モデルに「販売中」の印を付けてバイカイのページへ誘導する方法を検討","COPROS","—"],
+ [2,"家づくり・収納・自社ブランド・IoT体験のページ構成を作る","COPROS","—"],
+ [3,"リフォームの打ち合わせ。先行するなら坂本さんにアポを取る","COPROS","着工後"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=L.flatMap(l=>l.items);
+document.getElementById("kpis").innerHTML=[[L.length,"テーマ"],[all.length,"論点"],[D.length,"決定事項"],[A.length,"次アクション"]].map(([v,k])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+document.getElementById("mapEl").innerHTML=L.map((l,li)=>`<div class="line" style="--c:${l.c}"><div class="lname"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span>${esc(l.n)}</div><div class="track">${l.items.map((it,ii)=>`<a class="st${it.hi?" hi":""}" href="#${l.id}-${ii}"><span class="dot"></span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></a>`).join("")}</div></div>`).join("");
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("detail").innerHTML=L.map((l,li)=>`<section class="band sec" id="${l.id}" style="--c:${l.c}"><div class="wrap"><div class="sechead"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span><h2>${esc(l.n)}</h2></div><div class="cards">${l.items.map((it,ii)=>`<article class="card" id="${l.id}-${ii}"><h3>${esc(it.t)} <span class="tag ${it.hi?"hi":"mid"}">${it.hi?"方針決定":"要検討"}</span></h3><dl><dt>現状・議論</dt><dd>${ul(it.now)}</dd>${it.cause?`<dt>社長の判断</dt><dd>${ul(it.cause)}</dd>`:""}<dt>対応・方針</dt><dd class="next">${ul(it.plan)}</dd></dl></article>`).join("")}</div></div></section>`).join("");
+document.getElementById("decEl").innerHTML=D.map(d=>`<li><span>${esc(d)}</span></li>`).join("");
+document.getElementById("act").innerHTML=A.map(([t,w,o,d])=>`<tr><td class="n"><span class="pill" style="--c:${L[t].c}"></span>${esc(L[t].n)}</td><td>${esc(w)}</td><td>${esc(o)}</td><td class="n">${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
