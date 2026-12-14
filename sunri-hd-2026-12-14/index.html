@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンリーHD 打ち合わせ議事録（採用サイト・ポータル）</title>
+<meta name="claude:search" content="打ち合わせ議事録のLP。採用サイトの再構成、社内ポータルのデモ、申請ワークフロー、定例ヒアリングの4テーマを路線図で一覧し、論点ごとの詳細カード、決定事項、次アクション表を載せる。白地に赤・青・黄・緑の路線色。会議メモ、ミーティングノートとも。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 議事録LP：結論→路線図→詳細→決定事項→次アクション（サンリーハウス版と同じ型） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101114,#eef0f3);--sub:light-dark(#555b66,#a5acb8);--rule:light-dark(#e3e5e9,#262b33);--soft:light-dark(#f5f6f8,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(30px,4.4vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,2.6vw,28px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{font-size:17px;max-width:62em}
+.meta{color:var(--sub);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 4px 0}
+.kpi b{display:block;font:800 clamp(30px,4vw,40px)/1 Figtree,sans-serif}
+.kpi span{font-size:14px;color:var(--sub)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{display:grid;gap:26px;margin-top:8px}
+.line{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:start}
+.lname{font-weight:700;display:flex;gap:10px;align-items:center;padding-top:2px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.track{position:relative;display:flex;gap:0;padding-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;flex:1 1 0;padding-right:12px;text-decoration:none;color:var(--ink)}
+.dot{position:relative;display:block;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-bottom:8px}
+.st.hi .dot{background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--c)}
+.st b{display:block;font-size:15px;line-height:1.4}
+.st small{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+.st:hover b,.st:focus-visible b{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--sub);margin-top:22px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--sub);vertical-align:-2px;margin-right:6px}
+.legend i.f{background:var(--sub)}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:8px}.track{flex-direction:column;padding-left:6px}.track::before{left:16px;right:auto;top:0;bottom:0;width:10px;height:auto}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;padding:0 0 14px}.st .dot{grid-row:span 2;margin:0}}
+.sec{border-top:1px solid var(--rule)}
+.sechead{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;scroll-margin-top:72px}
+.card h3{display:flex;gap:8px;align-items:baseline}
+.tag{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.hi{color:var(--r)}
+.tag.mid{color:var(--sub)}
+.card dl{margin:10px 0 0}
+.card dt{font-size:13px;font-weight:700;color:var(--sub);margin-top:10px}
+.card dd{margin:2px 0 0}
+.card ul{margin:2px 0 0;padding-left:1.2em}
+.card li{margin:2px 0}
+.next{border-left:4px solid var(--c);padding-left:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.pill{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.dec{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:d}
+.dec li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dec li::before{counter-increment:d;content:counter(d);font:800 22px/1.2 Figtree,sans-serif}
+.note{font-size:14px;color:var(--sub);background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:22px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:13px}.stack td.n{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>サンリー・ホールディングス 採用サイト・ポータル打ち合わせ 議事録</h1>
+  <p class="lead">グループ各社に散らばる採用情報を<b>採用サイト1つに集約し、「職種」から探せる構成</b>に組み直す案を提案。社内ポータルはデモを公開し、各自が触って意見を出す段階に入った。資料の公開範囲は<b>会社単位で設定</b>し、ポータルへの追加・変更は当面<b>COPROSに依頼を一本化</b>する。今後は<b>隔週火曜日（月2回）の定例ヒアリング</b>を設ける。</p>
+  <p class="meta">sunri（サンリー・ホールディングス）山本晃子さん／COPROS 川端・田辺／打ち合わせ録音（約57分）より抽出</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="セクション">
+ <a href="#map">論点マップ</a><a href="#L1">採用サイト</a><a href="#L2">社内ポータル</a><a href="#L3">申請ワークフロー</a><a href="#L4">定例ヒアリング</a><a href="#decisions">決定事項</a><a href="#actions">次アクション</a>
+</nav>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2 id="mapTitle">4つのテーマ</h2>
+  <p class="meta" style="margin-bottom:22px">路線＝テーマ、駅＝論点。塗りつぶしの駅は方針が決まった重要論点。駅を押すと詳細へ移動します。</p>
+  <div class="map" id="mapEl"></div>
+  <div class="legend"><span><i class="f"></i>方針決定・重要</span><span><i></i>要検討・継続</span></div>
+ </div>
+</section>
+<main id="detail"></main>
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>決定事項</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせの中で合意された、または方向性が一致したもの。</p>
+  <ol class="dec" id="decEl"></ol>
+ </div>
+</section>
+<section class="band sec" id="actions">
+ <div class="wrap">
+  <h2>次アクション</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせ内で出た「誰が・何を」。期日の発言がないものは「—」。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>テーマ</th><th>やること</th><th>担当</th><th>時期</th></tr></thead><tbody id="act"></tbody></table></div>
+  <div class="note">音声の自動文字起こしから抽出しています。発言者の区別が付かない箇所は「サンリーHD側」「COPROS」とまとめています。「1月中の公開」は採用サイト改修を指す発言と判断しましたが、要確認です。ポータルのログイン情報は議事録には載せていません。打ち合わせ日は録音から特定できていません。</div>
+ </div>
+</section>
+<script>
+{
+const L=[
+ {id:"L1",n:"採用サイトの再構成",c:"var(--r)",items:[
+  {t:"採用情報を1か所に集約",s:"各社の採用メニューを採用サイトへ",hi:1,
+   now:["ホールディングスのサイトでは採用を開くと1ページ挟まり、下までスクロールしないと採用サイトにたどり着かない","ホーム・バイカイ・ホールディングスなど各社の「採用情報」メニューの行き先がバラバラ","サンリーHD側：全体像がつかめず、情報が変わったときにどこを直せばよいか探すのにいつも苦労している"],
+   plan:["各社の「採用情報」メニューはすべて採用サイトへ直接つなぐ","1つのサイトに集約して各社の修正漏れ・ずれをなくす。AI検索との相性も上がり、別の言葉で検索されてもサンリーの採用サイトが出るようにする"]},
+  {t:"職種一覧をトップに",s:"会社ではなく職種で探す",hi:1,
+   now:["ファーストビュー（今の6枚並びの写真）はそのままでよい","求職者はまず会社より職種で探したい"],
+   plan:["CMから下を変更し、グループとして募集している職種を一覧で並べる","職種の詳細を開くと募集している会社が出る形にする"]},
+  {t:"数字で見るグループ・会社紹介",s:"平均年齢・勤続年数など",hi:1,
+   now:["求職者は平均年齢や勤続年数をよく見る。数字で見せる構成はSEO的にも効果がある"],
+   plan:["グループ全体の数字（データ）を見せ、その後に会社ごとの紹介を置く","福利厚生は各社に書いてあるものを使う","キャリアアップは各社ごとではなく、グループとしての道筋を1か所で見せる"]},
+  {t:"職種ごとの詳細ページ",s:"検索に強いページに",hi:1,
+   now:["各職種のページに募集要項・仕事内容を入れ、先輩の声は既存の掲載内容から引用する","「エントリー」を押したときにすべてHRMOSへ飛ばすと、検索に弱くなる"],
+   plan:["職種ごとに情報を出し、検索に引っかかりやすくする","HRMOSと同じ内容を自社サイト側にも持つ","「やりがい」「こんな人が向いている」を載せる場合はヒアリングが必要"]},
+  {t:"よくある質問（FAQ）",s:"既存の内容を流用",hi:1,
+   now:["インターンシップのページに「よくある質問」が3つ掲載されている","新卒サイトの「サンリーグループを知る」などに、インターンのQ&A用に作った10個ほどの質問がある。新卒用だが全体に通用する内容"],
+   plan:["福利厚生・キャリアアップの下あたりにFAQを置く","今あるコンテンツをそのまま使い、手間をかけずに導線を回収する"]},
+  {t:"「27」を「28」に変更",s:"変更済み",hi:1,
+   now:["現在「27」となっている表記を「28」に変えてほしいという依頼"],
+   plan:["表記を28に変更済み"]}
+ ]},
+ {id:"L2",n:"社内ポータル（デモ）",c:"var(--b)",items:[
+  {t:"デモ公開",s:"各自が触って意見を出す",hi:1,
+   now:["デモのURLをSpaceに共有済み。サンリーグループのアドレスでログインできる","サンリーHD側：「すごく良いと思う」"],
+   plan:["時間のあるときに自由に触ってもらい、使いにくい点を伝えてもらう","公開時にはURLを変更する","使いながら枠の位置・広さなどを改善していく（最終形ではない）"]},
+  {t:"掲示板・回覧・ToDo",s:"トップは「全体」だけ",hi:1,
+   now:["AIチームがGoogleグループで回覧の運用を準備中で、ポータルで見せてほしいという要望","今の回覧スペースはハウス・ホームのメモなども入り、埋もれやすい","カレンダーより使われそうなのはToDoリスト。ただし小さい枠では読みづらいという声"],
+   plan:["ポータルのトップには「全体」だけを出し、回覧してほしいものは掲示板で見せる","ToDoに入れた内容はGoogleのToDoリストにも入るので活用してもらう","カレンダーが必要ならツール欄に追加する"]},
+  {t:"資料の公開範囲",s:"会社単位で設定",hi:1,
+   now:["資料は「どの会社に見せるか」を設定できる。個人・役職単位での設定は難しい","マネージャー以上向けの数字資料は会議資料用のドライブで足りる","報奨金（インセンティブ）の計算方法など、営業職とマネージャー以上だけに見せたい資料が時々ある","退職を申し出られた上長向けのマニュアルなども上長しか見ない"],
+   plan:["当面は会社単位の公開範囲で運用する","個人・役職で絞りたい資料は別の場所に置く","組織図・就業規則など資料のカテゴリはCOPROSが整理する（変更したら報告）"]},
+  {t:"権限と運用ルール",s:"追加・変更はCOPROSへ",hi:1,
+   now:["管理者権限がない人には、管理メニューがなく、パスワード管理・掲示板・指定された資料一覧だけが見える","パスワード管理は、各自が覚えておきたいものを自分で登録する","退職者などは管理画面のチェックを外して保存すれば、即時に見られなくできる（本来の削除はプログラム側で行う）"],
+   plan:["ホールディングスの皆さんには管理者権限を付けておく（緊急時用。基本は依頼でよい）","各社マネージャーは管理者にしない。ツール追加なども当面すべてCOPROSに依頼してもらう"]},
+  {t:"ツール欄・社員名簿",s:"申請フォームのリンクも集約",hi:0,
+   now:["名刺の増刷などの申請フォームは、回覧に流れたリンクを探して使っている。見たはずなのに見つからないことがある","LINE WORKSには社員名簿（役職・携帯番号）があり便利だった。Google Workspaceに同じ機能があるか不明"],
+   plan:["申請フォームなどのリンクはツール欄にすべて貼る","社員名簿をGoogleで出せるかCOPROSが確認。できなければ、編集権限を絞ったスプレッドシートのリンクを貼る"]},
+  {t:"毎朝ポータルを開く設定",s:"Chromeのホームに設定",hi:0,
+   now:["朝、まずポータルを開いてもらう想定"],
+   plan:["Chromeのホーム画面をポータルに設定してもらう","新入社員はPC貸与時に設定してしまう。既存社員は各自で、または朝礼で一斉に設定する"]}
+ ]},
+ {id:"L3",n:"申請ワークフロー",c:"var(--a)",items:[
+  {t:"ワークフローが欲しい",s:"費用がネックで止まっている",hi:1,
+   now:["今はお金を使うときなども、上長を通して社長に直接聞いている","ワークフローの話は毎回出るが、新規契約が社員1人あたりの月額課金で、100人を超えると負担が大きく見送っている"],
+   plan:["自前で作れるなら導入したいという意向"]},
+  {t:"申請フローのデモ",s:"承認者1人＋回覧",hi:0,
+   now:["COPROSが事故処理などを想定した申請フローのデモを作成（Googleフォーム、写真の添付も可能）","イメージ：申請を出すと承認者1人が承認し、他の人は回覧、承認されると次に進む"],
+   plan:["COPROSが整備し、見せられる状態になったら改めて提案する"]}
+ ]},
+ {id:"L4",n:"定例ヒアリング",c:"var(--g)",items:[
+  {t:"隔週火曜日で定例化",s:"時間はCOPROSが決めて連絡",hi:1,
+   now:["サンリーHD側：月曜・金曜に隔週の定例会議があるが1〜2時間程度で、それ以外は特に予定なし","会議のある日に寄せるか、準備が多いなら別の曜日にするかは調整"],
+   plan:["ホールディングスへのヒアリングを隔週火曜日（月2回）に実施する","時間はCOPROSが決めて山本さんへ連絡する"]}
+ ]}
+];
+const D=[
+ "採用情報は採用サイトに集約し、職種一覧を軸にした構成で進める（サンリーHD内で確認し、追加・削除があれば反映）",
+ "FAQは新卒サイト・インターンシップのページにある既存の質問を流用し、福利厚生・キャリアアップの下に置く",
+ "ポータルのトップは「全体」だけを表示し、回覧してほしいものは掲示板で見せる",
+ "資料の公開範囲は会社単位で設定する。個人・役職で絞りたい資料は別の場所に置く",
+ "ホールディングスの皆さんに管理者権限を付け、ツール追加などは当面COPROSに依頼を一本化する",
+ "ホールディングスへの定例ヒアリングを隔週火曜日（月2回）に設ける。時間はCOPROSが決めて連絡する"
+];
+const A=[
+ [0,"採用サイト案を社内で確認し、足したいもの・不要なものを伝える","サンリー・ホールディングス","—"],
+ [0,"「やりがい」「こんな人が働いています」、FAQの素材をまとめてCOPROSに渡す","サンリー・ホールディングス","—"],
+ [0,"採用サイトの改修・公開","COPROS","1月中を目標"],
+ [1,"ポータルのデモを各自で触り、使いにくい点を伝える","サンリー・ホールディングス","—"],
+ [1,"資料のカテゴリ整理（変更したら報告）","COPROS","—"],
+ [1,"社員名簿をGoogleで出せるか確認","COPROS","—"],
+ [1,"Chromeのホーム画面をポータルにする設定の案内（PC貸与時・朝礼など）","サンリー・ホールディングス","公開時"],
+ [2,"申請ワークフローのデモを整備して改めて提案","COPROS","—"],
+ [3,"定例ヒアリング（隔週火曜日）の時間を決めて山本さんへ連絡","COPROS","—"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=L.flatMap(l=>l.items);
+document.getElementById("mapTitle").textContent=`${L.length}つのテーマ、${all.length}の論点`;
+document.getElementById("kpis").innerHTML=[[L.length,"テーマ"],[all.length,"論点"],[D.length,"決定事項"],[A.length,"次アクション"]].map(([v,k])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+document.getElementById("mapEl").innerHTML=L.map((l,li)=>`<div class="line" style="--c:${l.c}"><div class="lname"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span>${esc(l.n)}</div><div class="track">${l.items.map((it,ii)=>`<a class="st${it.hi?" hi":""}" href="#${l.id}-${ii}"><span class="dot"></span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></a>`).join("")}</div></div>`).join("");
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("detail").innerHTML=L.map((l,li)=>`<section class="band sec" id="${l.id}" style="--c:${l.c}"><div class="wrap"><div class="sechead"><span class="badge" style="background:${l.c}${li==2?";color:#111":""}">${li+1}</span><h2>${esc(l.n)}</h2></div><div class="cards">${l.items.map((it,ii)=>`<article class="card" id="${l.id}-${ii}"><h3>${esc(it.t)} <span class="tag ${it.hi?"hi":"mid"}">${it.hi?"方針決定":"要検討"}</span></h3><dl><dt>現状・議論</dt><dd>${ul(it.now)}</dd><dt>対応・方針</dt><dd class="next">${ul(it.plan)}</dd></dl></article>`).join("")}</div></div></section>`).join("");
+document.getElementById("decEl").innerHTML=D.map(d=>`<li><span>${esc(d)}</span></li>`).join("");
+document.getElementById("act").innerHTML=A.map(([t,w,o,d])=>`<tr><td class="n"><span class="pill" style="--c:${L[t].c}"></span>${esc(L[t].n)}</td><td>${esc(w)}</td><td>${esc(o)}</td><td class="n">${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
