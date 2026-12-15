@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンリーハウス 打ち合わせ議事録（ワイヤーフレーム確認）</title>
+<meta name="claude:search" content="住宅会社サイトのリニューアルに向けた打ち合わせの議事録ページ。テーマを路線、論点を駅に見立てた路線図で全体を示し、論点ごとの詳細カード、決定事項、次アクションの表が続く。白地に赤・青・黄・緑の路線色。会議メモ、ミーティングノート。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* サンリーハウス議事録（前回版と同じ路線図型） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101114,#eef0f3);--sub:light-dark(#555b66,#a5acb8);--rule:light-dark(#e3e5e9,#262b33);--soft:light-dark(#f5f6f8,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Figtree",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(30px,4.4vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,2.6vw,28px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<style>
+.lead{font-size:17px;max-width:62em}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px;margin-top:14px;font-size:15px}
+.who div{border-left:4px solid var(--ink);padding-left:10px}
+.who b{display:block;font-size:13px;color:var(--sub)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 4px 0}
+.kpi b{display:block;font:800 clamp(30px,4vw,40px)/1 Figtree,sans-serif}
+.kpi span{font-size:14px;color:var(--sub)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>サンリーハウス サイトリニューアル ワイヤーフレーム確認 議事録</h1>
+  <p class="lead">社長と詰めたワイヤーフレームを、営業・現場メンバーと確認した回。<b>商品ラインナップは「フルオーダー（注文住宅）／セミオーダー（ETUSUS）」の分かれ道が見える並びに組み直す</b>ことになった。性能は数値を出しすぎず、<b>「契約前にすべて決めるから着工後に金額が上がらない」安心</b>と、モデルハウスで確かめられることを家づくりの強みとして打ち出す。呼び方は「モデルハウス」に統一する。</p>
+  <div class="who">
+   <div><b>サンリーハウス</b>律子さん、谷口さん、永澤さん、米田さん、岩渕さん</div>
+   <div><b>COPROS</b>川端、田辺、二川</div>
+  </div>
+  <p class="meta">Sunri House（サンリーハウス）／打ち合わせ録音（約2時間10分）より抽出</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="セクション">
+ <a href="#map">論点マップ</a><a href="#L1">トップ・動線</a><a href="#L2">商品ラインナップ</a><a href="#L3">家づくり・くらしのつくりかた</a><a href="#L4">お客様の声・FAQ・運用</a><a href="#decisions">決定事項</a><a href="#actions">次アクション</a>
+</nav>
+<style>
+.map{display:grid;gap:26px;margin-top:8px}
+.line{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;align-items:start}
+.lname{font-weight:700;display:flex;gap:10px;align-items:center;padding-top:2px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 15px Figtree,sans-serif}
+.track{position:relative;display:flex;gap:0;padding-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;flex:1 1 0;padding-right:12px;text-decoration:none;color:var(--ink)}
+.dot{position:relative;display:block;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-bottom:8px}
+.st.hi .dot{background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--c)}
+.st b{display:block;font-size:15px;line-height:1.4}
+.st small{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+.st:hover b,.st:focus-visible b{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--sub);margin-top:22px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid var(--sub);vertical-align:-2px;margin-right:6px}
+.legend i.f{background:var(--sub)}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:8px}.track{flex-direction:column;padding-left:6px}.track::before{left:16px;right:auto;top:0;bottom:0;width:10px;height:auto}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;padding:0 0 14px}.st .dot{grid-row:span 2;margin:0}}
+</style>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2 id="mapTitle">論点マップ</h2>
+  <p class="meta" style="margin-bottom:22px">路線＝テーマ、駅＝論点。塗りつぶしの駅は方針が決まった重要論点。駅を押すと詳細へ移動します。</p>
+  <div class="map" id="mapEl"></div>
+  <div class="legend"><span><i class="f"></i>方針決定・重要</span><span><i></i>要検討・継続</span></div>
+ </div>
+</section>
+<style>
+.sec{border-top:1px solid var(--rule)}
+.sechead{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;scroll-margin-top:72px}
+.card h3{display:flex;gap:8px;align-items:baseline}
+.tag{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.hi{color:var(--r)}
+.tag.mid{color:var(--sub)}
+.card dl{margin:10px 0 0}
+.card dt{font-size:13px;font-weight:700;color:var(--sub);margin-top:10px}
+.card dd{margin:2px 0 0}
+.card ul{margin:2px 0 0;padding-left:1.2em}
+.card li{margin:2px 0}
+.next{border-left:4px solid var(--c);padding-left:10px}
+</style>
+<main id="detail"></main>
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.pill{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.dec{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:d}
+.dec li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dec li::before{counter-increment:d;content:counter(d);font:800 22px/1.2 Figtree,sans-serif}
+.note{font-size:14px;color:var(--sub);background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:22px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:13px}.stack td.n{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>決定事項</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせの中で方向性が合意されたもの。</p>
+  <ol class="dec" id="decEl"></ol>
+ </div>
+</section>
+<section class="band sec" id="actions">
+ <div class="wrap">
+  <h2>次アクション</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせ内で出た「誰が・何を」。期日の発言がないものは「—」。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>テーマ</th><th>やること</th><th>担当</th><th>時期</th></tr></thead><tbody id="act"></tbody></table></div>
+  <div class="note">音声の自動文字起こしから抽出しています。聞き取りが不確かな部分があり、とくに商品名「ユニバース」、制度名「サンリースマイルポイント」「結婚パスポート」、性能値（断熱等級・C値）の表記は確認をお願いします。ETUSUSは音声上「エクサス」と聞こえる箇所をETUSUSとして記載しています。発言者は特定できた箇所のみ記載し、打ち合わせ日は録音から特定できていません。</div>
+ </div>
+</section>
+<script>
+{
+const L=[
+ {id:"L1",n:"トップページ・動線",c:"var(--r)",items:[
+  {t:"アキュラホームを参考にした構成",s:"社長と詰めた内容の最終確認",hi:1,
+   now:["社長とある程度詰めた内容を、メンバーにも入ってもらって確認する回","参考：上部メニューが少なく分かりやすい、右上に「展示場を見に行く」「イベントを探す」「カタログをもらう」と一番押してほしいボタンが大きく出ている","メインビジュアル→キャッチコピー→想い→コンテンツの流れ。パソコンではなくスマホでスクロールして見る想定"],
+   plan:["メインビジュアル上にも行ってほしいメニューを置く","リフォームは注文住宅サイトとは別の入口として配置","各ページの一番下にモデルハウス・カタログの案内を置き、何度も目に入るようにする"]},
+  {t:"呼び方は「モデルハウス」に統一",s:"展示場・オープンハウスは使わない",hi:1,
+   now:["ボタンは「展示場を見に行く」なのに、情報欄は「モデルハウス情報」と言葉がばらばら","「展示場」は複数の展示が並ぶスペースのイメージがある。お客さんもモデルハウスか展示場か分かっていない","前回、オープンハウスという言い方はやめようという話になっている"],
+   plan:["「モデルハウス」で統一する（例：モデルハウスを見に行く）","期間限定の見学会の呼び方も統一する（「モデル住宅完成見学会」などの案）"]},
+  {t:"「新しい取り組み」枠",s:"タイトルは「New Works」",hi:1,
+   now:["中身は3階建てアパートや店舗リフォームなどの事例","今後増えることを想定して、ブロックが続かないよう小さめに配置"],
+   plan:["タイトルは「New Works」に決定（「新しい挑戦」などの案も出ていた）","目立たせたい内容が出てきたら見せ方を見直す"]},
+  {t:"店舗情報・追従ボタン",s:"トップに集約、追従は右下",hi:1,
+   now:["店舗情報ページはなくし、トップページ下部に集約（必要ならページは作れる）","追従ボタンはウインドウ幅によってはコンテンツの邪魔になる心配"],
+   plan:["追従ボタンは画面の右下に付ける（打ち合わせ時は「画面下に細く出す」案だったが、右下に決定）"]},
+  {t:"ルームツアー・LINE",s:"ルームツアーは施工事例のタグに",hi:1,
+   now:["インスタにも力を入れている。ただし見ていない人も多い","社長要望でLINE友だち追加のポップアップ（家づくり無料診断などの特典）を入れている","しつこいと営業がしつこい会社だと思われる心配"],
+   plan:["ルームツアーは施工事例に「ルームツアー」のタグを付けて見せる（打ち合わせでは商品ラインナップの次に並べる案も出ていた）","動画を直接貼ると重くなるため、埋め込むならYouTube経由が軽い。インスタへの誘導でフォローにつなげる案もあり","インスタボタンはページ上部に置き、下部のボタン構成を整える","LINEの反響が薄ければ、モデルハウス来場の案内に切り替える"]}
+ ]},
+ {id:"L2",n:"商品ラインナップ・家の選び方",c:"var(--b)",items:[
+  {t:"入口の並びを組み直す",s:"フルオーダー／セミオーダーの分岐を見せる",hi:1,
+   now:["「平屋を建てたい」「スタイルから選ぶ」「性能から選ぶ」「企画住宅を建てる」の4つの並びがおかしい（自社商品に合わせた並びになっている）","企画住宅も注文してから建てるので、お客さんには注文住宅との違いが分かりにくい","注文住宅で平屋ができると思わない人もいる。社内で普通の言葉が、お客さんには普通ではない（米田さん）"],
+   plan:["どの入口にも「フルオーダー（自由設計）」「セミオーダー（企画住宅＝ETUSUS）」が表示されるように","企画住宅は「すでにあるプランから選べる」と分かる言い方にする","数字（番号）は外してよい。言い方は「〜したい」でそろえる（「平屋を建てたい」「デザインから選びたい」「性能から選びたい」「企画住宅（セミオーダー）から選びたい」）","ETUSUSのバナーを配置し、フリー素材も反映する"]},
+  {t:"ETUSUSは自社ページへ",s:"他社の展示場に流れないように",hi:1,
+   now:["本家サイトに飛ばすと、他社のモデルハウス（能美市の展示場など）に行かれ、向こうのお客さんになってしまう","前回いったん外部リンクにしたが、社長の意向で1ページ復活している"],
+   plan:["ETUSUSのページは自社サイト内に作り、各入口（平屋・性能など）のセミオーダーからそこへ飛ばす","トップの表面にもETUSUSの入口は残す","ETUSUSのページには平屋全16プラン、平屋プラスを含めた全32プランの間取りを載せる"]},
+  {t:"平屋ページの中身",s:"施工例＋ETUSUSの平屋プラン",hi:0,
+   now:["下層ワイヤーは平屋だけ作成済み。何を載せられるか未確認だった"],
+   plan:["平屋の施工例写真を載せる","セミオーダーはETUSUSの平屋の間取りと写真を1例。「平屋で全16プラン、平屋プラスも含め全32プラン」のように数を見せる","「平屋プラス」（1階だけで暮らせて2階に小部屋がある半平屋）も紹介"]},
+  {t:"デザインから選ぶ",s:"ユニバースの3スタイル",hi:0,
+   plan:["ユニバースの3スタイルの写真を載せる","ジャパンディ・ノルディックも入れる","ボタンは「プラン詳細を見る」ではなく「デザイン詳細を見る」"]},
+  {t:"性能から選ぶ（CHOICE）",s:"IoT・ねこ免震・制振ダンパーもここに",hi:1,
+   now:["CHOICEは予算に合わせて性能を選べる商品","ねこ免震は大手ハウスメーカーがやっておらず差別化になる（実績も多い）","他社と比べたとき、制振ダンパーなどがないと見劣りする心配"],
+   plan:["「お好きな性能を選んでいただけます」と一言書き、その下に超高性能の内容を置く（「値段に合わせて」とは書かない）","フルオーダー／セミオーダーそれぞれに何が付くか、ぱっと見で分かるように（ETUSUSは長期優良住宅・価格が決まっている、ZEHは両方対応、永年保証なども記載可）","IoT・ねこ免震・制振ダンパーはCHOICEの中に、選べる性能として載せる。他社と比べて劣って見えないよう選びやすい形で表示","IoTの暮らし（音声で消灯、スマホで施錠など）もここで紹介"]}
+ ]},
+ {id:"L3",n:"サンリーの家づくり・愉しむくらしのつくりかた",c:"var(--a)",items:[
+  {t:"性能はどこまで載せるか",s:"うたい文句レベルにとどめる",hi:1,
+   now:["営業側：ホームページの役目は来場予約・カタログ請求につなげること。カタログ並みに載せると資料請求が減るおそれ","一方で、お客さんは他社と性能を比べてふるいにかける。比べて残れば話を聞きに来てもらえる","具体値（耐震等級3、断熱等級6・G2、C値0.3以下、実績0.1台など）を出しすぎると、競合に見られてつつかれる"],
+   plan:["「そこまでできる技術を持っている」といううたい文句と主な項目にとどめる","細かい工法は載せず、聞かれたら答えるだけでよい"]},
+  {t:"コンセプト・約束・テクノロジー",s:"パンフレットより軽く",hi:0,
+   now:["コンセプト、3つの約束、6つのテクノロジー（永年保証、超断熱、IoT、品質など）を紹介するページ","社長もパンフレットと同じものは載せたくない意向"],
+   plan:["大きなタイトル＋写真＋短い説明に収める","深掘りは「愉しむくらしのつくりかた」側で行う"]},
+  {t:"契約前にすべて決める安心",s:"着工後に金額が上がらない",hi:1,
+   now:["仕様・設備の打ち合わせを全部終えてから契約する（土地の事情で難しい場合も着工前に必ず決める）","着工してから都度決めると、最後に請求額が大きく上がることがあり、お客さんは不安"],
+   plan:["家づくりのステップで「契約までに仕様・設備を決めるので、金額が上がる心配がない」と分かりやすく打ち出す","セミオーダーは金額が決まっていて分かりやすい、フルオーダーも契約までに金額がすべて見える、という書き方に"]},
+  {t:"後悔しない家づくり",s:"後悔の例と解決策をセットで",hi:1,
+   now:["建てた後に「こうすればよかった」が多い（動線、洗濯機の位置など）","後悔の例だけでなく解決策も書く必要がある。手の内を見せすぎる必要はない"],
+   plan:["収納が足りない → 収納アドバイザーが引っ越し時までサポート（別コンテンツで詳しく）","家事動線 → 女性スタッフが約7割。女性目線で間取りを提案する","窓の位置・日差し・広さ → 実物のモデルハウスやVRで確認できる","着工後に金額が上がる → 契約前にすべて決める"]},
+  {t:"収納アドバイザー・VR",s:"収納は単独のコンテンツに",hi:0,
+   now:["収納アドバイザーが今の持ち物を確認して間取りに反映し、引っ越し時にも来てくれるサービスが好評"],
+   plan:["収納は単独のコンテンツにする","VRで中の様子や日差し・色合いを事前に確認できることも紹介"]}
+ ]},
+ {id:"L4",n:"お客様の声・FAQ・運用",c:"var(--g)",items:[
+  {t:"お客様の声",s:"掲載OKの人だけ、対話形式で",hi:1,
+   now:["家づくりナビ（雑誌）に載ったお客さんのインタビューがある。顔があると本当の声だと伝わる","文章だけだと言わされている感が出る"],
+   plan:["ギャラリーにある家づくりナビの冊子を共有し、過去の施主インタビューを確認できるようにする","新年の挨拶で各お客さんに、ホームページ掲載の可否を直接聞く","雑誌の文章をAIで対話形式に書き直し、本人に確認してもらう","顔出しは出たい人だけでよい。5件より5〜6件以上あると見栄えがよい"]},
+  {t:"施工例・設計士",s:"素敵な家を選んで載せる",hi:0,
+   now:["最初は数を稼ぐために載せていたが、もう数ができてきた"],
+   plan:["全部ではなく選別して載せる","設計士のラインナップを見せ、「この設計士に頼みたい」と思わせる案も"]},
+  {t:"よくある質問（検索対策）",s:"実際に聞かれることを素直に",hi:1,
+   plan:["キッチン・水回りはタカラスタンダードをメインに、LIXIL・TOTOなど各メーカーから選べる、とメーカー名を入れる（検索で引っかかる）","設計費用はかかるか、契約から完成までの期間","サンリースマイルポイント、結婚パスポートなどの制度名","土地が決まっていなくても相談できる、提携分譲地で建てる特典、分譲（モデルハウス）も買える、など"]},
+  {t:"「サンリーハウス」でも見つかるように",s:"名称を併記",hi:0,
+   now:["建てたお客さんは「サンリーハウス」の名前でなじみがある。紹介された人がその名前で検索して出てこないと困る"],
+   plan:["ページタイトルやソースコード、会社概要に「サンリーの家」と「サンリーハウス」を併記する"]},
+  {t:"無料相談・Googleフォーム",s:"イベントは記事から専用フォームへ",hi:0,
+   now:["家づくり無料相談のページを試作","最近Googleフォームを作り、お知らせ記事からリンクしている"],
+   plan:["イベント時は専用フォームを用意し、必ずお知らせ記事の中からリンクする","モデルハウスの案内は今まで通り記事の下にフォームを付ける"]}
+ ]}
+];
+const D=[
+ "商品ラインナップの入口は、どこから入っても「フルオーダー（自由設計）／セミオーダー（企画住宅＝ETUSUS）」が分かる並びに組み直す",
+ "ETUSUSは自社サイト内のページへ誘導し、他社の展示場に流れないようにする",
+ "呼び方は「モデルハウス」に統一する（展示場・オープンハウスは使わない）",
+ "性能は具体値を出しすぎず、うたい文句と主要項目にとどめる。細かい工法は聞かれたら答える",
+ "IoT・ねこ免震・制振ダンパーはCHOICEの中に、選べる性能として載せる",
+ "「契約前に仕様・設備をすべて決めるので着工後に金額が上がらない」安心を家づくりのステップで打ち出す",
+ "後悔しない家づくりは、後悔の例と解決策をセットで書く。収納は単独コンテンツに",
+ "追従ボタンは画面の右下に付ける",
+ "「新しい取り組み」枠のタイトルは「New Works」とする",
+ "ルームツアーは施工事例のタグとして付ける",
+ "お客様の声は掲載の許可を得た人だけ載せ、対話形式で見せる"
+];
+const A=[
+ [1,"商品ラインナップの並び・文言（〜したい、フルオーダー／セミオーダー）を修正","COPROS","—"],
+ [0,"「モデルハウス」への言葉の統一をサイト全体に反映","COPROS","—"],
+ [1,"平屋以外の下層ページ（デザイン・性能・ETUSUS）のワイヤーを作成。ETUSUSのバナー・フリー素材も反映","COPROS","—"],
+ [1,"ETUSUSの専用ページを自社サイト内に作成（平屋16プラン・平屋プラスを含む全32プランの間取り）","COPROS","—"],
+ [1,"CHOICEにIoT・ねこ免震・制振ダンパーを選べる性能として掲載","COPROS","—"],
+ [2,"家づくりステップ・後悔しない家づくり・収納コンテンツを作り直す","COPROS","—"],
+ [3,"ギャラリーにある家づくりナビの冊子を共有","サンリーハウス","—"],
+ [3,"既存のお客さんにホームページ掲載の可否を確認","サンリーハウス","新年の挨拶時"],
+ [3,"載せる施工例を選別","サンリーハウス","—"],
+ [3,"よく聞かれる質問を洗い出し、FAQの文章に落とし込む","サンリーハウス／COPROS","—"],
+ [0,"「新しい取り組み」枠のタイトルを「New Works」に、追従ボタンを右下に反映","COPROS","—"],
+ [3,"施工事例に「ルームツアー」タグを設け、動画の載せ方（YouTube埋め込み／インスタへのリンク）を決める","サンリーハウス／COPROS","—"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=L.flatMap(l=>l.items);
+document.getElementById("mapTitle").textContent=`${L.length}つのテーマ、${all.length}の論点`;
+document.getElementById("kpis").innerHTML=[[L.length,"テーマ"],[all.length,"論点"],[D.length,"決定事項"],[A.length,"次アクション"]].map(([v,k])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+const bs=(l,li)=>`background:${l.c}${li==2?";color:#111":""}`;
+document.getElementById("mapEl").innerHTML=L.map((l,li)=>`<div class="line" style="--c:${l.c}"><div class="lname"><span class="badge" style="${bs(l,li)}">${li+1}</span>${esc(l.n)}</div><div class="track">${l.items.map((it,ii)=>`<a class="st${it.hi?" hi":""}" href="#${l.id}-${ii}"><span class="dot"></span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></a>`).join("")}</div></div>`).join("");
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("detail").innerHTML=L.map((l,li)=>`<section class="band sec" id="${l.id}" style="--c:${l.c}"><div class="wrap"><div class="sechead"><span class="badge" style="${bs(l,li)}">${li+1}</span><h2>${esc(l.n)}</h2></div><div class="cards">${l.items.map((it,ii)=>`<article class="card" id="${l.id}-${ii}"><h3>${esc(it.t)} <span class="tag ${it.hi?"hi":"mid"}">${it.hi?"方針決定":"要検討"}</span></h3><dl>${it.now?`<dt>現状・議論</dt><dd>${ul(it.now)}</dd>`:""}<dt>対応・方針</dt><dd class="next">${ul(it.plan)}</dd></dl></article>`).join("")}</div></div></section>`).join("");
+document.getElementById("decEl").innerHTML=D.map(d=>`<li><span>${esc(d)}</span></li>`).join("");
+document.getElementById("act").innerHTML=A.map(([t,w,o,d])=>`<tr><td class="n"><span class="pill" style="--c:${L[t].c}"></span>${esc(L[t].n)}</td><td>${esc(w)}</td><td>${esc(o)}</td><td class="n">${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
