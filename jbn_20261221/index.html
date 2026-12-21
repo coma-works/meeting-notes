@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>石川県工務店協会 HP改善提案 打ち合わせ議事録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 打ち合わせ議事録。結論→全体図（路線図）→詳細→決定事項→次アクション
+   COLOUR 白地に青みのある墨色、面は薄い青灰色。路線色はくすませた4色（赤茶・藍・黄土・若竹）。夜は #0f1217
+   TYPE 本文 Noto Sans JP 400/500、見出し 700、数字 Figtree。行間はゆったり
+   SPACE 余白を広めに、罫線は細く、塗りは使わず薄い色のにじみで区切る */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#1f2430,#e7e9ee);--sub:light-dark(#6a7280,#9aa1ad);
+--rule:light-dark(#e3e7ed,#242a33);--soft:light-dark(#f4f6f9,#161b22);
+--r:light-dark(#b2574a,#e0907f);--b:light-dark(#3f6290,#8fb0dc);--a:light-dark(#a98428,#d9b765);--g:light-dark(#4c7a63,#8bc3a4);
+--on:light-dark(#fff,#0f1217)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.85 "Noto Sans JP","Figtree",system-ui,sans-serif;letter-spacing:.015em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(40px,6vw,84px) max(6vw,20px)}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font:700 clamp(25px,3.3vw,34px)/1.4 "Noto Sans JP",sans-serif;letter-spacing:.01em;margin:0 0 22px;text-wrap:balance}
+h2{font:700 clamp(19px,2.1vw,22px)/1.5 "Noto Sans JP",sans-serif;letter-spacing:.02em;margin:0 0 8px}
+h3{font:700 16px/1.6 "Noto Sans JP",sans-serif;margin:0 0 4px}
+p{margin:0 0 12px}
+b{font-weight:700}
+.lead{font-size:16px;line-height:2;max-width:41em;margin-bottom:18px}
+.lead b{font-weight:700;background:linear-gradient(transparent 66%,color-mix(in srgb,var(--r) 16%,transparent) 0)}
+.meta{color:var(--sub);font-size:13px;line-height:1.8}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:34px;padding-top:18px;border-top:1px solid var(--rule)}
+.kpi{display:flex;align-items:baseline;gap:8px}
+.kpi b{font:500 28px/1 Figtree,sans-serif;letter-spacing:0}
+.kpi span{font-size:12.5px;color:var(--sub)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(6vw,20px);border-block:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+nav.scroll a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;padding:5px 14px;border-radius:999px;transition:color .15s,background .15s}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{display:grid;gap:30px;margin-top:10px}
+.line{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;align-items:start}
+.lname{font-weight:700;font-size:14.5px;display:flex;gap:10px;align-items:center;padding-top:1px;line-height:1.5}
+.badge{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font:600 12.5px Figtree,sans-serif}
+.track{position:relative;display:flex;gap:0;padding-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--c) 38%,transparent)}
+.st{position:relative;flex:1 1 0;padding-right:14px;text-decoration:none;color:var(--ink)}
+.dot{position:relative;display:block;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--c);margin-bottom:10px}
+.st.hi .dot{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--c)}
+.st b{display:block;font-size:14px;line-height:1.55;font-weight:700}
+.st small{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:2px}
+.st:hover b,.st:focus-visible b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.legend{display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;color:var(--sub);margin-top:30px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid var(--sub);vertical-align:-1px;margin-right:7px}
+.legend i.f{background:var(--sub)}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:10px}.track{flex-direction:column;padding-left:4px}.track::before{left:14px;right:auto;top:0;bottom:0;width:5px;height:auto}.st{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 14px;padding:0 0 16px}.st .dot{grid-row:span 2;margin:0}}
+.sec{border-top:1px solid var(--rule)}
+.sechead{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.sechead h2{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.card{background:var(--soft);border:1px solid var(--rule);border-top:2px solid var(--c);border-radius:4px 4px 10px 10px;padding:24px 26px 22px;scroll-margin-top:72px}
+.card h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.tag{flex:none;font-size:11px;font-weight:500;letter-spacing:.06em;padding:1px 9px;border-radius:999px;white-space:nowrap;line-height:1.7}
+.tag.hi{color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.tag.mid{color:var(--sub);background:color-mix(in srgb,var(--sub) 13%,transparent)}
+.card dl{margin:14px 0 0}
+.card dt{font-size:11.5px;font-weight:500;letter-spacing:.1em;color:var(--sub);margin-top:16px}
+.card dt::after{content:"";display:inline-block;width:2.2em;height:1px;background:var(--rule);vertical-align:middle;margin-left:10px}
+.card dd{margin:4px 0 0;font-size:14.5px;line-height:1.85}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:5px 0}
+.card li::marker{color:var(--sub)}
+.next{border-left:2px solid var(--c);padding-left:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.75}
+th,td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.1em;color:var(--sub);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:10px}
+td.n{white-space:nowrap}
+@media(min-width:601px){td.o{white-space:nowrap}}
+.pill{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:0}
+.dec{display:grid;gap:0;margin:0;padding:0;list-style:none;counter-reset:d}
+.dec li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);line-height:1.85}
+.dec li::before{counter-increment:d;content:counter(d,decimal-leading-zero);font:500 15px/1.9 Figtree,sans-serif;color:var(--sub)}
+.note{font-size:12.5px;line-height:1.9;color:var(--sub);border-left:2px solid var(--rule);padding:2px 0 2px 16px;margin-top:34px}
+@media(max-width:600px){body{font-size:15px}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>石川県工務店協会（JBN石川） HP改善提案 打ち合わせ 議事録</h1>
+  <p class="lead">運用は、<b>協会内の担当（本田さん）が活動報告を主体で更新し、COPROSが月額内で支援する</b>方向。費用の増額はできないため、大規模改修は見送りの意向。現制作会社は<b>1月末で解約、2月からCOPROSが契約・保守を開始</b>する（連絡済み）。運用体制の最終判断は2027/2/16の幹事会。</p>
+  <p class="meta">石川県工務店協会（JBN石川）：事務局長 平木さん、会長 澤野さん（オンライン）／COPROS：和氣（提案説明）、二川（議事録）、川端／2026年12月21日の打ち合わせ文字起こしより抽出／提案：月額25,000円・35,000円、大規模改修 約250万円</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="セクション">
+ <a href="#map">論点マップ</a><a href="#L1">体制・運用</a><a href="#L2">提案プランと予算</a><a href="#L3">本部情報の連携</a><a href="#L4">管理移行・効果測定</a><a href="#decisions">決定事項</a><a href="#actions">次アクション</a>
+</nav>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>4つのテーマ、14の論点</h2>
+  <p class="meta" style="margin-bottom:22px">路線＝テーマ、駅＝論点。塗りつぶしの駅は方針が決まった重要論点。駅を押すと詳細へ移動します。</p>
+  <div class="map" id="mapEl"></div>
+  <div class="legend"><span><i class="f"></i>方針決定・重要</span><span><i></i>要検討・継続</span></div>
+ </div>
+</section>
+<main id="detail"></main>
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>決定事項</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせの中で会長の了承が出た、または方向性が一致したもの。</p>
+  <ol class="dec" id="decEl"></ol>
+ </div>
+</section>
+<section class="band sec" id="actions">
+ <div class="wrap">
+  <h2>次アクション</h2>
+  <p class="meta" style="margin-bottom:14px">打ち合わせ内で出た「誰が・何を」。期日の発言がないものは「—」。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>テーマ</th><th>やること</th><th>担当</th><th>時期</th></tr></thead><tbody id="act"></tbody></table></div>
+ </div>
+</section>
+<script>
+{
+const L=[
+ {id:"L1",n:"体制・運用",c:"var(--r)",items:[
+  {t:"運用体制の方向性",s:"協会内で更新＋COPROSが支援",hi:1,
+   now:["前回の幹事会では、若手幹事3名（ひまわりホーム、サンリーハウス、梶谷建設の各社長と聞き取れる）にHP更新を任せてスタート。予算は話題に出ていなかった","効果がまだ見えていないため、費用は抑えたい意向。費用対効果と実績（閲覧数など）を示すことが求められた","COPROSは、慣れた人なら更新は難しくないが、月1回程度だと手順を忘れやすいと説明"],
+   cause:["会長（澤野さん）：費用だけでなく、協会員自身が更新に関わる環境を重視。協会内で月1〜2回の更新はできると見ている"],
+   plan:["協会内の担当（本田さん）が活動報告を主体で更新する","本部情報の掲載など細かい更新はCOPROSが受ける。月2本の更新でも費用は変わらず可能","期日を決めて情報を集めれば代行もでき、依頼から2日以内に対応するなどのルールも設けられる（COPROS）"]},
+  {t:"窓口と掲載の判断",s:"窓口は本田さん1本",hi:1,
+   now:["本部記事を載せる場合、誰が取りまとめ、何を載せるか判断するのかが曖昧","事務局は会員企業ではなく発信できる素材がないため、発信は会員側にしてほしい意向。運用に事務局を絡める想定はない（聞き取りが不十分で要確認）","県の情報を載せる場合は、県の承認が必要"],
+   plan:["窓口は本田さん1本にする","情報の収集は事務局が手伝い、掲載するかの判断は運用メンバー（若手幹事3名）が行う","ひまわりホームが行う「大工塾」（「大塾」と聞き取れる）の情報も、幹事メンバー経由で載せる案（要確認）"]},
+  {t:"更新の継続性",s:"本業との両立が課題",hi:0,
+   now:["担当者には本業があり、更新は手間になりやすい。他のお客様でも更新が止まる例はよくある","ブログやSNSに慣れた人なら、更新画面は直感的に使える"],
+   plan:["月2回など、期日を決めて情報を集めるルールを設ける案","COPROSから、活動報告のネタや方向性の提案もできる"]},
+  {t:"事前調整と2/16幹事会",s:"副会長・本田さんへ先に話を通す",hi:1,
+   now:["副会長が本田さんの活用を挙げていたが、協会側の出席者はまだイメージが湧いていない（発言者は要確認）","本田さんは、ひまわりホームの担当者と推定（所属は要確認）"],
+   plan:["会長（澤野さん）が1月中に副会長らへ話を通し、感触を確認する","1月に会長と副会長が話す場を設ける案が出た（同席を申し出た人は聞き取り不十分で要確認）","2027/2/16の幹事会で結論を出す。反対する人はいないだろうとの見立て"]}
+ ]},
+ {id:"L2",n:"提案プランと予算",c:"var(--b)",items:[
+  {t:"予算の前提",s:"増額は基本できない",hi:1,
+   now:["経費として出せない範囲ではないが、効果が見えない中でHP全体の作り替えなどには踏み切れない","経費を抑える中で、まず効果を出したい意向"],
+   cause:["協会：費用の増額は基本できない。今回の大前提"],
+   plan:["予算内で運用する前提で、体制と中身を詰める","澤野会長は、予算はしっかりしているので中身（費用対効果、実績）を詰めて進めてほしいという意見"]},
+  {t:"月額プラン",s:"25,000円は従来と変わらない見込み",hi:0,
+   now:["25,000円：記事更新（月1〜2本）、既存ページの文章・写真の差し替え。既存ページの改善を4〜5ヶ月で実施","35,000円：上記に加え、半年ペースで新規ページを追加（施工事例集、入会・融資情報、見学会・相談会、業界の取り組みの4ページ候補）","スケジュール例：1ヶ月目 トップ画像の差し替え／2ヶ月目 会員数の更新／3ヶ月目 災害復興支援の見直し／4ヶ月目 入会案内の充実／5ヶ月目以降 継続発信"],
+   plan:["現在の予算をベースに話が進んでいたため、25,000円のプランは従来と変わらない見込み（予測）","35,000円のプラン（ページ追加を含む）の採否は、打ち合わせ内では話に出ていない"]},
+  {t:"大規模改修",s:"概算250万円、見送りの意向",hi:0,
+   now:["最大50ページ規模で概算250万円、制作期間は3〜4ヶ月（木造住宅協会様を参考に試算）","改修後に更新が必要な場合は、月額で受ける想定"],
+   plan:["協会側は、効果が見えるまで大きな改修は行わない意向","ページの追加は、月額プランの中で段階的に進める"]},
+  {t:"サーバー費・WordPress保守",s:"月額とは別途",hi:0,
+   now:["サーバー費は別途（月3,600円程度）","WordPressは安全のため定期更新が必要。バックアップや緊急セキュリティ対応などの保守は別途の扱いと説明","WordPressに代わる別の投稿サービスも案内したい（名称は聞き取れず）"],
+   plan:["保守費の金額は、打ち合わせ内では出ていない。見積時に確認する"]}
+ ]},
+ {id:"L3",n:"本部情報の連携",c:"var(--a)",items:[
+  {t:"本部記事の転載",s:"許可済み、URLをもらってコピー掲載",hi:1,
+   now:["現状は本部（JBN・全国工務店協会）の情報をHPに載せておらず、本部サイトへのリンク誘導のみ","セミナーなど本部の情報はタイムリーに出るため、抜粋して協会サイトにも載せたい","本部の一般向け記事は公開情報で、転載の許可は一応取得済み"],
+   plan:["自動連携は簡単にはできないため、手動で掲載する","記事のURLをメールで送ってもらえば、COPROSが同内容でコピー掲載。言い回しを変えるリライトも可","最終確認だけ協会側で行えば、難しい作業にはならない"]},
+  {t:"本部との窓口と方針",s:"連携方法は未決定",hi:0,
+   now:["本部側も、同様の情報発信を自分たちで行うか外部に委託するかを検討している様子","本部とのやり取りの窓口・方法はまだ決まっていない"],
+   plan:["協会側が、本部との連携方法を決める"]},
+  {t:"発信内容の方向性",s:"会員向けの活動報告が効果的",hi:0,
+   now:["閲覧者はまだ少なく、会員のHP利用状況も把握できていない","一般向けの発信は効果が出にくく、活動報告を見て事業への参加につなげる方が反応しやすい","会員企業向けにCOPROSを紹介する件は、協会の会長らが勧めると癒着と見られかねず、協会からは言いにくい（要確認）"],
+   plan:["まずコンテンツを増やし、どれが会員・一般に見られているかを分析してページ追加につなげる","会員自身が活動報告を書くことは、HPを自分ごとにする点で重要（COPROS）"]}
+ ]},
+ {id:"L4",n:"管理移行・効果測定",c:"var(--g)",items:[
+  {t:"現制作会社からの管理移行",s:"1月末解約、2月からCOPROS（連絡済み）",hi:1,
+   now:["現制作会社（スーパーデジタル）とは契約書がなく、月々の更新を依頼している関係","サーバーは変わらず、COPROS側からもデータに触れる。サイトの上物を触る人が変わるだけ"],
+   cause:["会長：切替は今日にでも進めてよい","協会側：小林社長（サンリーハウス）を信頼して依頼しており、協会の主要メンバーでもあるため外すことはしないが、甘える面もあるので契約は結びたい"],
+   plan:["協会側が今日、現制作会社に電話し、1月末で解約・2月からCOPROSと契約・保守を開始すると伝える（新しい委託先の社名は伏せてよい）","12/21：打ち合わせ後に平木さんが現制作会社へ電話し、1月末で解約、2月からCOPROSと契約・保守を開始すると伝達済み。平木さんからCOPROSへ連絡あり"]},
+  {t:"アクセス解析",s:"移行後に簡易レポート",hi:0,
+   now:["協会は、これまで解析レポートを受け取っていない","解析データは現制作会社側にあり、COPROSからは見られない"],
+   plan:["管理移行後にCOPROS側で確認可能。月額内で簡易レポート（月間流入数、流入元、PC／スマホ別）を提供する","詳細な分析は別費用","2/16の幹事会までに現状をレポートする"]},
+  {t:"契約",s:"受託時に秘密保持契約書",hi:0,
+   now:["現制作会社との契約書は存在しない"],
+   plan:["2月以降にCOPROSが受託する際は、秘密保持契約書を締結する（COPROSから提示）"]}
+ ]}
+];
+const D=[
+ "現制作会社との関係を1月末で解約し、2月からCOPROSが契約・保守を開始する（会長が了承。12/21に平木さんから現制作会社へ連絡済み）",
+ "新しい委託先の社名は、現制作会社に伝えなくてよい",
+ "費用の増額は基本できない前提で進める",
+ "運用は、協会内の担当（本田さん）が活動報告を主体で更新し、本部情報の掲載などはCOPROSが受ける方向（最終判断は幹事会）",
+ "窓口は本田さん1本、掲載の判断は運用メンバー（若手幹事）が行う",
+ "本部の公開記事は、URLをもらってCOPROSがコピー掲載する（転載許可は取得済み）",
+ "結論は2027/2/16の幹事会で出す。事前に会長が副会長らへ話を通す"
+];
+const A=[
+ [3,"現制作会社に電話し、1月末で解約・2月からCOPROSと契約・保守を開始すると伝える","平木さん（事務局長）","12/21 完了"],
+ [3,"電話の結果をCOPROSへ連絡","平木さん（事務局長）","12/21 完了"],
+ [0,"本田さんを運用担当とする案を副会長ほかへ事前に相談し、結果をCOPROSへ共有","会長（澤野さん）","1月中（日程未定）"],
+ [2,"本部との連携方法（転載のやり取り、窓口）を決める","協会側","—"],
+ [3,"管理移行後にアクセス解析を確認し、現状（月間流入数、流入元、端末別）を報告","COPROS（和氣）","2/16の幹事会まで"],
+ [0,"運用体制案を幹事会に諮り、最終承認を得る","平木さん（事務局長）・会長","2027/2/16"],
+ [3,"正式受託の際に秘密保持契約書を取り交わす","COPROS（和氣）／協会","2月の開始までに（要確認）"],
+ [2,"活動報告のネタ・方向性を提案（協会から希望があれば）","COPROS（和氣）","運用開始後"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const all=L.flatMap(l=>l.items);
+document.getElementById("kpis").innerHTML=[[L.length,"テーマ"],[all.length,"論点"],[D.length,"決定事項"],[A.length,"次アクション"]].map(([v,k])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+document.getElementById("mapEl").innerHTML=L.map((l,li)=>`<div class="line" style="--c:${l.c}"><div class="lname"><span class="badge" style="background:${l.c}">${li+1}</span>${esc(l.n)}</div><div class="track">${l.items.map((it,ii)=>`<a class="st${it.hi?" hi":""}" href="#${l.id}-${ii}"><span class="dot"></span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></a>`).join("")}</div></div>`).join("");
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("detail").innerHTML=L.map((l,li)=>`<section class="band sec" id="${l.id}" style="--c:${l.c}"><div class="wrap"><div class="sechead"><span class="badge" style="background:${l.c}">${li+1}</span><h2>${esc(l.n)}</h2></div><div class="cards">${l.items.map((it,ii)=>`<article class="card" id="${l.id}-${ii}"><h3>${esc(it.t)} <span class="tag ${it.hi?"hi":"mid"}">${it.hi?"方針決定":"要検討"}</span></h3><dl><dt>現状・議論</dt><dd>${ul(it.now)}</dd>${it.cause?`<dt>協会側の意向</dt><dd>${ul(it.cause)}</dd>`:""}<dt>対応・方針</dt><dd class="next">${ul(it.plan)}</dd></dl></article>`).join("")}</div></div></section>`).join("");
+document.getElementById("decEl").innerHTML=D.map(d=>`<li><span>${esc(d)}</span></li>`).join("");
+document.getElementById("act").innerHTML=A.map(([t,w,o,d])=>`<tr><td class="n"><span class="pill" style="--c:${L[t].c}"></span>${esc(L[t].n)}</td><td>${esc(w)}</td><td class="o">${esc(o)}</td><td class="n">${esc(d)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
