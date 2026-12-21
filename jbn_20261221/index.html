@@ -38,6 +38,7 @@ b{font-weight:700}
 nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(6vw,20px);border-block:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
 nav.scroll a{flex:none;font-size:13px;color:var(--sub);text-decoration:none;padding:5px 14px;border-radius:999px;transition:color .15s,background .15s}
 nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--soft)}
+nav.scroll a:first-child{margin-left:auto}nav.scroll a:last-child{margin-right:auto}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 .map{display:grid;gap:30px;margin-top:10px}
 .line{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;align-items:start}
